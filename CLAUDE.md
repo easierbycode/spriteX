@@ -97,11 +97,15 @@ node scripts/export-font.mjs (--atlasName <name> [--gameName <name>] | --fontNam
 ## MCP Server
 `mcp/server.mjs` (stdio, `@modelcontextprotocol/sdk`), registered in `.mcp.json`. Tools: `spritex_list_games`, `spritex_list_atlases`, `spritex_list_frames`, `spritex_download_atlas`, `spritex_extract_frames` (`split` flag for one PNG per frame), `spritex_optimize_game_atlas` (the optimizer above; `list`/`save` flags), `spritex_get_usage_report`, `spritex_list_fonts` (meta + sizes only), `spritex_get_font` (`outDir` also writes the TTF, sheet PNG and RetroFont config).
 
+## Music video
+`on-my-mind.html` is a SpriteX music video for "On My Mind" by Edwin Robinson II (`M6_MOTW8BCg`). It plays a pixel canvas of blue night, a '96 E36 M3 in Dakar Yellow, and white swirls, driven by a project JSON in the SpriteX MV shape (`assets/music-video/on-my-mind.json`: bpm, lanes, arcade). YouTube IFrame supplies the track; `?visualizer=1` runs the beat clock if the embed is blocked. Open `dist/on-my-mind.html` after `npm run build`, or the workbench header link **ON MY MIND**.
+
 ## Build
 ```bash
-npm run build        # esbuild (app + plugin) + copy static assets
+npm run build        # esbuild (app + plugin + music video) + copy static assets
 npm run build:web    # app esbuild only
 npm run build:plugin # Phaser plugin only → dist/plugin/
+npm run build:mv     # On My Mind music video → dist/assets/music-video.js
 ```
 
 ## Common Tasks

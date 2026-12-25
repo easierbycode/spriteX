@@ -3,12 +3,15 @@
 // beside apps with caches of their own), so activate clears old spriteX
 // caches and nothing else.
 const CACHE_PREFIX = 'spritex-cache-';
-const CACHE_NAME = `${CACHE_PREFIX}v10`;
+const CACHE_NAME = `${CACHE_PREFIX}v11`;
 const RESOURCES = [
   './',
   'index.html',
+  'on-my-mind.html',
   'manifest.json',
   'assets/main.js',
+  'assets/music-video.js',
+  'assets/music-video/on-my-mind.json',
   'gif.worker.js',
   'favicon.ico',
   'icons/icon-192.png',

@@ -7,12 +7,13 @@
     "build:web": "esbuild src/main.ts --bundle --sourcemap --minify --format=esm --platform=browser --outdir=dist/assets --external:https://www.gstatic.com/*",
     "build:lib": "esbuild src/atlasManager.ts --bundle --sourcemap --minify --format=esm --platform=browser --outfile=dist/lib/index.js --external:https://www.gstatic.com/*",
     "build:plugin": "node scripts/build-plugin.mjs",
+    "build:mv": "esbuild src/music-video/main.ts --bundle --sourcemap --minify --format=esm --platform=browser --outfile=dist/assets/music-video.js",
     "copy": "node scripts/copy-static.mjs",
-    "build": "npm run build:web && npm run build:lib && npm run build:plugin && npm run copy",
+    "build": "npm run build:web && npm run build:lib && npm run build:plugin && npm run build:mv && npm run copy",
     "download:atlas": "node scripts/download-atlas.mjs",
     "extract:frames": "node scripts/extract-frames.mjs",
     "optimize:atlas": "node scripts/optimize-atlas.mjs",
-    "test": "node scripts/test-frame-keys.mjs"
+    "test": "node scripts/test-frame-keys.mjs && node scripts/test-music-video.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.21.5",
