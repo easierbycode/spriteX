@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>On My Mind · SpriteX Music Video</title>
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#041428" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @font-face {
+        font-family: "Orbitron";
+        src: url("assets/fonts/Orbitron-Variable.woff2") format("woff2");
+        font-weight: 400 900;
+        font-style: normal;
+        font-display: swap;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        min-height: 100%;
+        background:
+          radial-gradient(ellipse 80% 60% at 50% 20%, rgba(21,96,184,.45), transparent 70%),
+          radial-gradient(ellipse 70% 80% at 50% 100%, rgba(4,20,40,.95), #020814 80%);
+        color: #e8f4ff;
+        font-family: "Share Tech Mono", monospace;
+      }
+      .wrap {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 18px 16px 28px;
+        gap: 14px;
+      }
+      header {
+        width: min(1100px, 100%);
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        letter-spacing: .18em;
+      }
+      .logo {
+        font-family: "Orbitron", sans-serif;
+        font-weight: 800;
+        font-size: 22px;
+        color: #ffd000;
+        text-shadow: 0 0 18px rgba(242,197,0,.45);
+      }
+      .logo span { color: #7ec8ff; }
+      a { color: #7ec8ff; }
+      .stage-shell {
+        position: relative;
+        border: 1px solid rgba(242,197,0,.45);
+        box-shadow:
+          0 0 0 1px rgba(126,200,255,.25),
+          0 0 40px rgba(11,58,122,.55),
+          inset 0 0 40px rgba(2,8,20,.4);
+        background: #020814;
+        line-height: 0;
+      }
+      #stage {
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+        display: block;
+        background: #020814;
+      }
+      .scan {
+        pointer-events: none;
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          180deg,
+          rgba(255,255,255,.035) 0 1px,
+          transparent 1px 3px
+        );
+      }
+      .controls {
+        width: min(1100px, 100%);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+      button, .linkbtn {
+        font-family: inherit;
+        letter-spacing: .14em;
+        border: 1px solid rgba(242,197,0,.55);
+        background: rgba(11,58,122,.45);
+        color: #ffd000;
+        padding: 8px 14px;
+        cursor: pointer;
+      }
+      button:hover, .linkbtn:hover { background: rgba(242,197,0,.18); color: #fff; }
+      #seekBar { flex: 1; min-width: 180px; accent-color: #f2c500; }
+      .meta { letter-spacing: .12em; color: #7ec8ff; font-size: 13px; }
+      #hint { width: min(1100px, 100%); color: #c9d8ea; font-size: 13px; letter-spacing: .06em; }
+      #ytMount {
+        width: 240px;
+        height: 135px;
+        border: 1px solid rgba(126,200,255,.35);
+        background: #000;
+      }
+      #ytMount[hidden] { display: none; }
+      .foot {
+        width: min(1100px, 100%);
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="logo">SPRITE<span>X</span> · ON MY MIND</div>
+        <div class="meta">EDWIN ROBINSON II · M6_MOTW8BCg</div>
+      </header>
+      <div class="stage-shell">
+        <canvas id="stage" width="640" height="360" aria-label="On My Mind music video stage"></canvas>
+        <div class="scan"></div>
+      </div>
+      <div class="controls">
+        <button id="playBtn" type="button" aria-pressed="false">PLAY</button>
+        <button id="ytBtn" type="button">PLAY WITH YOUTUBE</button>
+        <button id="vizBtn" type="button">VISUALIZER</button>
+        <input id="seekBar" type="range" min="0" max="237" step="0.1" value="0" />
+        <span class="meta" id="timeLabel">0:00 / 3:57</span>
+        <span class="meta" id="beatLabel">BEAT 0.00</span>
+        <span class="meta" id="modeLabel">…</span>
+      </div>
+      <p id="hint">Press PLAY. Space toggles playback. The picture is locked to a 90 BPM SpriteX grid.</p>
+      <div class="foot">
+        <div id="ytMount"></div>
+        <div class="meta">
+          <a href="./">SPRITE X WORKBENCH</a>
+          ·
+          <a href="https://music.youtube.com/watch?v=M6_MOTW8BCg" target="_blank" rel="noreferrer">OPEN TRACK</a>
+          ·
+          BLUE / '96 M3 DAKAR YELLOW / WHITE SWIRLS
+        </div>
+      </div>
+    </div>
+    <script type="module" src="assets/music-video.js"></script>
+  </body>
+</html>

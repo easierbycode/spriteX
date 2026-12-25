@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "id": "p-on-my-mind-spritex",
+  "title": "ON MY MIND · SPRITEX EDITION",
+  "bpm": 90,
+  "offset": 0.0,
+  "beatsPerBar": 4,
+  "duration": 237.0,
+  "aspect": "16:9",
+  "snap": "beat",
+  "audio": {
+    "name": "On My Mind",
+    "duration": 237.0,
+    "youtubeId": "M6_MOTW8BCg",
+    "url": "https://music.youtube.com/watch?v=M6_MOTW8BCg"
+  },
+  "palette": {
+    "blue": "#0B3A7A",
+    "dakar": "#F2C500",
+    "white": "#FFFFFF"
+  },
+  "lanes": [
+    {
+      "id": "l-subs",
+      "kind": "subtitle",
+      "name": "SUBTITLES",
+      "muted": false,
+      "clips": [
+        { "id": "sub-1", "start": 0.0, "end": 4.0, "text": "ON MY MIND" },
+        { "id": "sub-2", "start": 4.0, "end": 8.0, "text": "EDWIN ROBINSON II" },
+        { "id": "sub-3", "start": 8.0, "end": 14.0, "text": "SPRITEX MASTERPIECE" },
+        { "id": "sub-4", "start": 18.0, "end": 24.0, "text": "BLUE NIGHT · DAKAR YELLOW" },
+        { "id": "sub-5", "start": 32.0, "end": 38.0, "text": "'96 BMW M3" },
+        { "id": "sub-6", "start": 48.0, "end": 54.0, "text": "NIGHT RUN" },
+        { "id": "sub-7", "start": 64.0, "end": 70.0, "text": "WHITE SWIRLS" },
+        { "id": "sub-8", "start": 80.0, "end": 86.0, "text": "E36 · DAKAR" },
+        { "id": "sub-9", "start": 90.0, "end": 95.0, "text": "HOLD THE LINE" },
+        { "id": "sub-10", "start": 112.0, "end": 118.0, "text": "CLUSTER LIGHTS" },
+        { "id": "sub-11", "start": 124.0, "end": 130.0, "text": "ON MY MIND" },
+        { "id": "sub-12", "start": 136.0, "end": 142.0, "text": "ANGEL EYES ON" },
+        { "id": "sub-13", "start": 156.0, "end": 162.0, "text": "YELLOW IN THE BLUE" },
+        { "id": "sub-14", "start": 176.0, "end": 182.0, "text": "VORTEX" },
+        { "id": "sub-15", "start": 196.0, "end": 202.0, "text": "WHITE RIBBONS" },
+        { "id": "sub-16", "start": 216.0, "end": 222.0, "text": "ON MY MIND" },
+        { "id": "sub-17", "start": 226.0, "end": 234.0, "text": "SPRITEX · 1996" }
+      ]
+    },
+    {
+      "id": "l-img",
+      "kind": "image",
+      "name": "IMAGES",
+      "muted": false,
+      "clips": []
+    },
+    {
+      "id": "l-evt",
+      "kind": "event",
+      "name": "EVENTS",
+      "muted": false,
+      "clips": [
+        { "id": "sc-1", "start": 0.0, "len": 16.0, "type": "scene", "data": "{\"scene\":\"intro\"}" },
+        { "id": "sc-2", "start": 16.0, "len": 40.0, "type": "scene", "data": "{\"scene\":\"highway\"}" },
+        { "id": "sc-3", "start": 56.0, "len": 40.0, "type": "scene", "data": "{\"scene\":\"drift\"}" },
+        { "id": "sc-4", "start": 96.0, "len": 36.0, "type": "scene", "data": "{\"scene\":\"cluster\"}" },
+        { "id": "sc-5", "start": 132.0, "len": 40.0, "type": "scene", "data": "{\"scene\":\"angel\"}" },
+        { "id": "sc-6", "start": 172.0, "len": 40.0, "type": "scene", "data": "{\"scene\":\"vortex\"}" },
+        { "id": "sc-7", "start": 212.0, "len": 25.0, "type": "scene", "data": "{\"scene\":\"finale\"}" },
+        { "id": "hit-1", "start": 16.0, "type": "hit", "data": "{\"flash\":\"dakar\"}" },
+        { "id": "hit-2", "start": 56.0, "type": "hit", "data": "{\"flash\":\"white\"}" },
+        { "id": "hit-3", "start": 96.0, "type": "hit", "data": "{\"flash\":\"blue\"}" },
+        { "id": "hit-4", "start": 132.0, "type": "hit", "data": "{\"flash\":\"angel\"}" },
+        { "id": "hit-5", "start": 172.0, "type": "hit", "data": "{\"flash\":\"white\"}" },
+        { "id": "hit-6", "start": 212.0, "type": "hit", "data": "{\"flash\":\"dakar\"}" }
+      ]
+    }
+  ],
+  "triggers": [],
+  "party": false,
+  "cloud": null,
+  "arcade": {
+    "on": true,
+    "title": "ON MY MIND",
+    "artist": "EDWIN ROBINSON II",
+    "subtitle": "SPRITEX · '96 M3"
+  }
+}

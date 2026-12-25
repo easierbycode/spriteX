@@ -37,6 +37,11 @@ async function main() {
     resolve(root, "icons/icon-512.png"),
     resolve(dist, "icons/icon-512.png")
   );
+  await copyAsset(resolve(root, "on-my-mind.html"), resolve(dist, "on-my-mind.html"));
+  await copyAsset(
+    resolve(root, "assets/music-video/on-my-mind.json"),
+    resolve(dist, "assets/music-video/on-my-mind.json")
+  );
   await writeFile(
     resolve(dist, "404.html"),
     '<meta http-equiv="refresh" content="0; url=./" />'
