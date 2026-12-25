@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>90s Makeover · SpriteX Remix</title>
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#050014" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @font-face {
+        font-family: "Orbitron";
+        src: url("assets/fonts/Orbitron-Variable.woff2") format("woff2");
+        font-weight: 400 900;
+        font-style: normal;
+        font-display: swap;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        min-height: 100%;
+        background:
+          radial-gradient(ellipse 80% 55% at 50% 10%, rgba(80,20,140,.4), transparent 70%),
+          radial-gradient(ellipse 70% 80% at 50% 100%, rgba(8,4,24,.95), #03010a 80%);
+        color: #e8f4ff;
+        font-family: "Share Tech Mono", monospace;
+      }
+      .wrap {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 18px 16px 28px;
+        gap: 14px;
+      }
+      header {
+        width: min(1100px, 100%);
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        letter-spacing: .18em;
+      }
+      .logo {
+        font-family: "Orbitron", sans-serif;
+        font-weight: 800;
+        font-size: 22px;
+        color: #f6ff4a;
+        text-shadow: 0 0 18px rgba(246,255,74,.45);
+      }
+      .logo span { color: #19e6ff; }
+      a { color: #19e6ff; }
+      .stage-shell {
+        position: relative;
+        border: 1px solid rgba(246,255,74,.45);
+        box-shadow:
+          0 0 0 1px rgba(25,230,255,.25),
+          0 0 40px rgba(80,20,140,.55),
+          inset 0 0 40px rgba(2,0,12,.4);
+        background: #050014;
+        line-height: 0;
+      }
+      #stage {
+        display: block;
+        background: #050014;
+      }
+      .scan {
+        pointer-events: none;
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          180deg,
+          rgba(255,255,255,.04) 0 1px,
+          transparent 1px 3px
+        );
+      }
+      .controls {
+        width: min(1100px, 100%);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+      button {
+        font-family: inherit;
+        letter-spacing: .14em;
+        border: 1px solid rgba(246,255,74,.55);
+        background: rgba(40,16,80,.55);
+        color: #f6ff4a;
+        padding: 8px 14px;
+        cursor: pointer;
+      }
+      button:hover { background: rgba(246,255,74,.18); color: #fff; }
+      #seekBar { flex: 1; min-width: 180px; accent-color: #f6ff4a; }
+      .meta { letter-spacing: .12em; color: #19e6ff; font-size: 13px; }
+      #hint { width: min(1100px, 100%); color: #c9d8ea; font-size: 13px; letter-spacing: .06em; }
+      .foot {
+        width: min(1100px, 100%);
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="logo">SPRITE<span>X</span> · REMIX</div>
+        <div class="meta">90s MAKEOVER · THREE-FACE OPPONENT</div>
+      </header>
+      <div class="stage-shell">
+        <canvas id="stage" width="960" height="540" aria-label="SpriteX Remix stage"></canvas>
+        <div class="scan"></div>
+      </div>
+      <div class="controls">
+        <button id="playBtn" type="button" aria-pressed="false">PLAY</button>
+        <button id="grooveBtn" type="button" aria-pressed="true">GROOVE ON</button>
+        <button type="button" data-face="auto">AUTO</button>
+        <button type="button" data-face="before">BEFORE</button>
+        <button type="button" data-face="makeover">MAKEOVER</button>
+        <button type="button" data-face="final">FINAL FORM</button>
+        <button type="button" data-face="trio">TRIO</button>
+        <input id="seekBar" type="range" min="0" max="72" step="0.1" value="0" />
+        <span class="meta" id="timeLabel">0.0s / 72s</span>
+        <span class="meta" id="beatLabel">BEAT 0.00</span>
+        <span class="meta" id="phaseLabel">BEFORE</span>
+      </div>
+      <p id="hint">Press PLAY. Space toggles playback. 1–4 lock a face, 0 returns to AUTO. The groove is a built-in 144 BPM synth.</p>
+      <div class="foot">
+        <div class="meta">
+          <a href="./">SPRITE X WORKBENCH</a>
+          ·
+          <a href="on-my-mind.html">ON MY MIND</a>
+          ·
+          BEFORE / 90s MAKEOVER / BLOWOUT / FINAL LAP
+        </div>
+      </div>
+    </div>
+    <script type="module" src="assets/remix-90s.js"></script>
+  </body>
+</html>

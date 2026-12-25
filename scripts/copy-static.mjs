@@ -42,6 +42,17 @@ async function main() {
     resolve(root, "assets/music-video/on-my-mind.json"),
     resolve(dist, "assets/music-video/on-my-mind.json")
   );
+  await copyAsset(resolve(root, "remix-90s.html"), resolve(dist, "remix-90s.html"));
+  for (const name of [
+    "remix-90s.json",
+    "face-before.png",
+    "face-makeover.png",
+    "face-final.png",
+    "win95-desktop.png",
+    "flygal-comment.png",
+  ]) {
+    await copyAsset(resolve(root, "assets/remix", name), resolve(dist, "assets/remix", name));
+  }
   await writeFile(
     resolve(dist, "404.html"),
     '<meta http-equiv="refresh" content="0; url=./" />'
