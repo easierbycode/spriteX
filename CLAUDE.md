@@ -100,12 +100,16 @@ node scripts/export-font.mjs (--atlasName <name> [--gameName <name>] | --fontNam
 ## Music video
 `on-my-mind.html` is a SpriteX music video for "On My Mind" by Edwin Robinson II (`M6_MOTW8BCg`). It plays a pixel canvas of blue night, a '96 E36 M3 in Dakar Yellow, and white swirls, driven by a project JSON in the SpriteX MV shape (`assets/music-video/on-my-mind.json`: bpm, lanes, arcade). YouTube IFrame supplies the track; `?visualizer=1` runs the beat clock if the embed is blocked. Open `dist/on-my-mind.html` after `npm run build`, or the workbench header link **ON MY MIND**.
 
+## SpriteX Remix
+`remix-90s.html` is a playable SpriteX Remix: a 144 BPM synthwave battle with a left-side pixel challenger crew and a right-side opponent built from three cropped 1990s Makeover faces (`assets/remix/face-before.png`, `face-makeover.png`, `face-final.png`). Phases run BEFORE → 90s MAKEOVER → FINAL FORM (Win95 desktop + Fly_Gal_96 comment) → TRIO / FINAL LAP. A built-in WebAudio groove plays out of the box. Open `dist/remix-90s.html` after `npm run build`, or the workbench header link **REMIX 90s**. `?autoplay=1&phase=trio` jumps into a phase; `?capture=1` freezes looping for screenshots.
+
 ## Build
 ```bash
-npm run build        # esbuild (app + plugin + music video) + copy static assets
+npm run build        # esbuild (app + plugin + music video + remix) + copy static assets
 npm run build:web    # app esbuild only
 npm run build:plugin # Phaser plugin only → dist/plugin/
 npm run build:mv     # On My Mind music video → dist/assets/music-video.js
+npm run build:remix  # 90s Makeover SpriteX Remix → dist/assets/remix-90s.js
 ```
 
 ## Common Tasks

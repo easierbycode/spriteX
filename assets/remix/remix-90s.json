@@ -1,0 +1,41 @@
+{
+  "id": "p-remix-90s-makeover",
+  "title": "90s MAKEOVER",
+  "subtitle": "WHO IS THIS?!",
+  "bpm": 144,
+  "beatsPerBar": 4,
+  "duration": 72,
+  "fps": 60,
+  "faces": [
+    {
+      "id": "before",
+      "label": "BEFORE",
+      "src": "assets/remix/face-before.png",
+      "callout": "WHO IS THIS?!"
+    },
+    {
+      "id": "makeover",
+      "label": "MAKEOVER",
+      "src": "assets/remix/face-makeover.png",
+      "callout": "90s MAKEOVER!"
+    },
+    {
+      "id": "final",
+      "label": "FINAL FORM",
+      "src": "assets/remix/face-final.png",
+      "callout": "BLOWOUT!"
+    }
+  ],
+  "phases": [
+    { "id": "before", "start": 0, "end": 16, "face": "before", "callout": "WHO IS THIS?!" },
+    { "id": "makeover", "start": 16, "end": 32, "face": "makeover", "callout": "90s MAKEOVER!" },
+    { "id": "final", "start": 32, "end": 52, "face": "final", "callout": "BLOWOUT!" },
+    { "id": "trio", "start": 52, "end": 72, "face": "trio", "callout": "FINAL LAP!" }
+  ],
+  "comment": "OMG, that blowout is FIRE! And the lip color? Major!",
+  "arcade": {
+    "title": "spriteX REMIX",
+    "badge": "MTV WORLD PREMIERE",
+    "lap": "FINAL LAP"
+  }
+}
