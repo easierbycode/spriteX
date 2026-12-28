@@ -14,7 +14,8 @@
     "download:atlas": "node scripts/download-atlas.mjs",
     "extract:frames": "node scripts/extract-frames.mjs",
     "optimize:atlas": "node scripts/optimize-atlas.mjs",
-    "test": "node scripts/test-frame-keys.mjs && node scripts/test-music-video.mjs && node scripts/test-remix-90s.mjs"
+    "mcp:http": "node mcp/http.mjs",
+    "test": "node scripts/test-frame-keys.mjs && node scripts/test-music-video.mjs && node scripts/test-remix-90s.mjs && node scripts/test-mcp-http.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.21.5",

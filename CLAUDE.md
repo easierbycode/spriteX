@@ -16,7 +16,9 @@ spriteX is a browser-based sprite atlas builder and manager for the Evil Invader
 - **`scripts/extract-frames.mjs`** — CLI: extract subset of frames into new atlas PNG+JSON
 - **`scripts/optimize-atlas.mjs`** — CLI: build a game's optimized atlas (only the assets it actually uses, from static game data + runtime usage reports)
 - **`scripts/canvas-shim.mjs`** — Node.js canvas wrapper (@napi-rs/canvas)
-- **`mcp/server.mjs`** — spriteX MCP server (stdio; registered via `.mcp.json`): list/download/extract atlas tools plus `spritex_optimize_game_atlas`, `spritex_get_usage_report` and the `/fonts` tools (`spritex_list_fonts`, `spritex_get_font`)
+- **`mcp/create-server.mjs`** — shared `createServer()` factory: list/download/extract atlas tools plus `spritex_optimize_game_atlas`, `spritex_get_usage_report` and the `/fonts` tools (`spritex_list_fonts`, `spritex_get_font`)
+- **`mcp/server.mjs`** — stdio MCP entry point (registered via `.mcp.json`)
+- **`mcp/http.mjs`** — Streamable HTTP MCP entry point (`POST /mcp`, Bearer `SPRITEX_MCP_TOKEN`); run with `npm run mcp:http`
 
 ## Firebase RTDB Structure
 ```
@@ -95,7 +97,9 @@ node scripts/export-font.mjs (--atlasName <name> [--gameName <name>] | --fontNam
 - Needs the Phaser namespace: auto-detects `globalThis.Phaser`, or `SpriteXPlugin.install(Phaser)` / plugin data `{ phaser }`
 
 ## MCP Server
-`mcp/server.mjs` (stdio, `@modelcontextprotocol/sdk`), registered in `.mcp.json`. Tools: `spritex_list_games`, `spritex_list_atlases`, `spritex_list_frames`, `spritex_download_atlas`, `spritex_extract_frames` (`split` flag for one PNG per frame), `spritex_optimize_game_atlas` (the optimizer above; `list`/`save` flags), `spritex_get_usage_report`, `spritex_list_fonts` (meta + sizes only), `spritex_get_font` (`outDir` also writes the TTF, sheet PNG and RetroFont config).
+`mcp/create-server.mjs` registers the tools; `mcp/server.mjs` (stdio, `@modelcontextprotocol/sdk`) is the local entry point registered in `.mcp.json`. Tools: `spritex_list_games`, `spritex_list_atlases`, `spritex_list_frames`, `spritex_download_atlas`, `spritex_extract_frames` (`split` flag for one PNG per frame), `spritex_optimize_game_atlas` (the optimizer above; `list`/`save` flags), `spritex_get_usage_report`, `spritex_list_fonts` (meta + sizes only), `spritex_get_font` (`outDir` also writes the TTF, sheet PNG and RetroFont config).
+
+Remote clients (Retool and others) use `mcp/http.mjs` (`npm run mcp:http`): Streamable HTTP on `POST /mcp` with `Authorization: Bearer $SPRITEX_MCP_TOKEN`. `GET /health` is the hosting probe. The HTTP server refuses to start without `SPRITEX_MCP_TOKEN` unless `SPRITEX_MCP_ALLOW_UNAUTHENTICATED=1` is set for local development. See `README.md` for deploy and Retool connection steps.
 
 ## Music video
 `on-my-mind.html` is a SpriteX music video for "On My Mind" by Edwin Robinson II (`M6_MOTW8BCg`). It plays a pixel canvas of blue night, a '96 E36 M3 in Dakar Yellow, and white swirls, driven by a project JSON in the SpriteX MV shape (`assets/music-video/on-my-mind.json`: bpm, lanes, arcade). YouTube IFrame supplies the track; `?visualizer=1` runs the beat clock if the embed is blocked. Open `dist/on-my-mind.html` after `npm run build`, or the workbench header link **ON MY MIND**.
