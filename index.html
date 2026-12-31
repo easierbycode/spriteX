@@ -755,6 +755,29 @@
       .sx-note { min-height: 18px; font-size: 12px; letter-spacing: .12em; color: var(--sx-yellow); }
       #bgStatus { font-size: 12px; letter-spacing: .12em; color: var(--sx-yellow); }
       #frameRateSpan { color: var(--sx-yellow); }
+
+      /* spriteX Visualizer demo */
+      .sx-visualizer {
+        display: flex; align-items: flex-start; gap: 22px;
+        padding: 14px 30px 10px; flex-shrink: 0;
+      }
+      .sx-visualizer h2 {
+        margin: 0 0 8px;
+        font-family: 'Orbitron', sans-serif; font-weight: 700;
+        font-size: 14px; letter-spacing: .18em;
+        color: var(--sx-title);
+      }
+      .sx-visualizer img {
+        display: block; width: 480px; height: auto;
+        image-rendering: pixelated;
+        border: 1px solid var(--sx-line); border-radius: 8px;
+        box-shadow: 0 0 24px rgba(124,255,79,.18);
+      }
+      .sx-visualizer figcaption {
+        margin-top: 8px; max-width: 480px;
+        font-size: 12px; letter-spacing: .08em; line-height: 1.45;
+        color: var(--sx-green-soft);
+      }
     </style>
   </head>
   <body>
@@ -783,6 +806,17 @@
         <div class="sx-logo">SPRITE X</div>
         <div class="sx-header-info" id="sxHeaderInfo">SPRITE SHEET WORKBENCH · EVIL INVADERS</div>
       </div>
+
+      <!-- spriteX Visualizer demo -->
+      <section class="sx-visualizer" aria-labelledby="sxVisualizerTitle">
+        <div>
+          <h2 id="sxVisualizerTitle">spriteX Visualizer</h2>
+          <figure style="margin:0">
+            <img src="assets/visualizer/spritex-visualizer-i-love-the-dough.gif" width="480" height="270" alt="spriteX Visualizer clip of I Love the Dough: the EVIL title card fading into synthwave spriteX dancers and an audio spectrum">
+            <figcaption>The EVIL · SPRITEX VISUALIZER title card fades into a synthwave scene of spriteX dancers with an audio spectrum, set to “I Love the Dough” by The Notorious B.I.G. featuring Jay-Z and Angela Winbush.</figcaption>
+          </figure>
+        </div>
+      </section>
 
       <!-- section tabs -->
       <div class="sx-tabs">
