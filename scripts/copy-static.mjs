@@ -42,6 +42,10 @@ async function main() {
     resolve(root, "assets/music-video/on-my-mind.json"),
     resolve(dist, "assets/music-video/on-my-mind.json")
   );
+  await copyAsset(
+    resolve(root, "assets/visualizer/spritex-visualizer-i-love-the-dough.gif"),
+    resolve(dist, "assets/visualizer/spritex-visualizer-i-love-the-dough.gif")
+  );
   await copyAsset(resolve(root, "remix-90s.html"), resolve(dist, "remix-90s.html"));
   for (const name of [
     "remix-90s.json",

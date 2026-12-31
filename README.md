@@ -2,6 +2,12 @@
 
 Browser-based sprite atlas builder and manager for the Evil Invaders game engine. Atlas assets live in Firebase Realtime Database.
 
+## spriteX Visualizer
+
+![spriteX Visualizer clip of I Love the Dough: the EVIL title card fading into synthwave spriteX dancers and an audio spectrum](assets/visualizer/spritex-visualizer-i-love-the-dough.gif)
+
+The EVIL · SPRITEX VISUALIZER title card fades into a synthwave scene of spriteX dancers with an audio spectrum, set to “I Love the Dough” by The Notorious B.I.G. featuring Jay-Z and Angela Winbush.
+
 ## MCP servers
 
 spriteX exposes catalog tools over MCP. Tool registrations live in `mcp/create-server.mjs` and are shared by both entry points.
